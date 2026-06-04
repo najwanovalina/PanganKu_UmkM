@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Input Produk Sayuran</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-green-50 min-h-screen flex items-center justify-center">
+
+  <div class="bg-white shadow-xl rounded-2xl p-8 w-full max-w-lg">
+    <h1 class="text-2xl font-bold text-green-600 mb-6 text-center">Input Produk Sayuran</h1>
+
+    <form id="productForm" class="space-y-4">
+      <input type="text" id="nama" placeholder="Nama Sayuran" class="w-full p-3 border rounded-xl" required>
+      <input type="number" id="harga" placeholder="Harga (Rp)" class="w-full p-3 border rounded-xl" required>
+      <input type="number" id="stok" placeholder="Stok" class="w-full p-3 border rounded-xl" required>
+      <input type="text" id="kategori" placeholder="Kategori (Daun/Buah/Akar)" class="w-full p-3 border rounded-xl" required>
+      
+      <button type="submit" class="w-full bg-green-500 hover:bg-green-600 text-white p-3 rounded-xl">Simpan</button>
+    </form>
+
+    <p id="status" class="text-center mt-4 text-sm"></p>
+  </div>
+
+  <script>
+    const scriptURL = "https://script.google.com/macros/s/AKfycbwtNDuL2tGW9_XmS9GqydbjGDbtcc8jnUQmN7dZNhri6WR1hY4PWGTcqu3f3JeKghTN/exec";
+    const form = document.getElementById('productForm');
+
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+
+      const data = {
+        nama: document.getElementById('nama').value,
+        harga: document.getElementById('harga').value,
+        stok: document.getElementById('stok').value,
+        kategori: document.getElementById('kategori').value
+      };
+
+      fetch(scriptURL, {
+        method: 'POST',
+        body: JSON.stringify(data)
+      })
+      .then(res => {
+        document.getElementById('status').innerText = "Berhasil disimpan!";
+        form.reset();
+      })
+      .catch(err => {
+        document.getElementById('status').innerText = "Gagal menyimpan.";
+      });
+    });
+  </script>
+
+</body>
+</html>

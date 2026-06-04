@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Dellusep AI</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .chat-container {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .messages {
+            height: 400px;
+            overflow-y: auto;
+            border: 1px solid #ddd;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+        }
+        .message {
+            margin-bottom: 15px;
+            padding: 10px;
+            border-radius: 8px;
+        }
+        .user-message {
+            background: #e3f2fd;
+            text-align: right;
+        }
+        .ai-message {
+            background: #f3e5f5;
+        }
+        .input-container {
+            display: flex;
+            gap: 10px;
+        }
+        input {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+        button {
+            padding: 12px 24px;
+            background: #9c27b0;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background: #7b1fa2;
+        }
+        .status {
+            margin-top: 10px;
+            padding: 10px;
+            background: #e8f5e9;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="chat-container">
+        <h1>🤖 Test Dellusep AI</h1>
+        <div class="messages" id="messages">
+            <div class="message ai-message">
+                <strong>Dellusep AI:</strong> Halo! Saya siap membantu. Coba kirim pesan!
+            </div>
+        </div>
+        <div class="input-container">
+            <input type="text" id="userInput" placeholder="Ketik pesan Anda di sini...">
+            <button onclick="testSendMessage()">Kirim</button>
+        </div>
+        <div class="status" id="status">Status: Ready</div>
+    </div>
+
+    <script>
+        function testSendMessage() {
+            const input = document.getElementById('userInput');
+            const messages = document.getElementById('messages');
+            const status = document.getElementById('status');
+            const message = input.value.trim();
+            
+            if (message === '') {
+                status.textContent = 'Status: Pesan kosong!';
+                status.style.background = '#ffebee';
+                return;
+            }
+            
+            // Add user message
+            const userDiv = document.createElement('div');
+            userDiv.className = 'message user-message';
+            userDiv.innerHTML = `<strong>Anda:</strong> ${message}`;
+            messages.appendChild(userDiv);
+            
+            status.textContent = 'Status: Mengirim pesan...';
+            status.style.background = '#fff3e0';
+            
+            input.value = '';
+            
+            // Simulate AI response
+            setTimeout(() => {
+                const aiDiv = document.createElement('div');
+                aiDiv.className = 'message ai-message';
+                aiDiv.innerHTML = `<strong>Dellusep AI:</strong> Saya menerima pesan Anda: "${message}"`;
+                messages.appendChild(aiDiv);
+                
+                status.textContent = 'Status: Pesan terkirim! ✓';
+                status.style.background = '#e8f5e9';
+                
+                messages.scrollTop = messages.scrollHeight;
+            }, 500);
+        }
+        
+        // Enter key to send
+        document.getElementById('userInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                testSendMessage();
+            }
+        });
+        
+        console.log('Test page loaded successfully!');
+    </script>
+</body>
+</html>

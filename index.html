@@ -1,0 +1,1654 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PanganKu- Pasar Sumber Pangan Online</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gradient-to-br from-purple-50 to-blue-50">
+
+    <!-- ===== LOGIN OVERLAY (muncul sebelum halaman) ===== -->
+    <div id="login-overlay" style="
+        position:fixed;inset:0;z-index:99999;
+        background:linear-gradient(135deg,#f3e8ff 0%,#fce7f3 50%,#dbeafe 100%);
+        display:flex;align-items:center;justify-content:center;
+        padding:20px;overflow-y:auto;">
+
+        <div style="
+            background:white;border-radius:28px;padding:40px 36px;
+            width:100%;max-width:440px;
+            box-shadow:0 30px 80px rgba(205,180,219,0.4);
+            border:2px solid rgba(205,180,219,0.3);
+            position:relative;">
+
+            <!-- Logo -->
+            <div style="text-align:center;margin-bottom:28px;">
+                <div style="width:80px;height:80px;background:linear-gradient(135deg,#CDB4DB,#A2D2FF);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;box-shadow:0 10px 30px rgba(205,180,219,0.4);">
+                    <i class="fas fa-shopping-basket" style="font-size:32px;color:white;"></i>
+                </div>
+                <h1 style="font-size:28px;font-weight:800;background:linear-gradient(135deg,#CDB4DB,#A2D2FF);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:4px;">PanganKu</h1>
+                <p style="color:#6b7280;font-size:14px;">Pasar Sumber Pangan Online Terpercaya</p>
+            </div>
+
+            <!-- Tab -->
+            <div style="display:flex;background:#f3f4f6;border-radius:14px;padding:4px;margin-bottom:28px;">
+                <button id="tab-login" onclick="switchTab('login')" style="flex:1;padding:10px;border:none;border-radius:10px;font-weight:700;font-size:14px;cursor:pointer;background:white;color:#7c3aed;box-shadow:0 2px 8px rgba(0,0,0,0.08);transition:all 0.3s;">Masuk</button>
+                <button id="tab-daftar" onclick="switchTab('daftar')" style="flex:1;padding:10px;border:none;border-radius:10px;font-weight:700;font-size:14px;cursor:pointer;background:transparent;color:#9ca3af;transition:all 0.3s;">Daftar</button>
+            </div>
+
+            <!-- Form Login -->
+            <form id="form-login" onsubmit="doLogin(event)" style="display:flex;flex-direction:column;gap:16px;">
+                <div>
+                    <label style="font-size:13px;font-weight:600;color:#374151;display:block;margin-bottom:6px;">Email</label>
+                    <input id="ov-email" type="email" placeholder="nama@email.com" required style="width:100%;padding:12px 16px;border:2px solid rgba(205,180,219,0.3);border-radius:12px;font-size:14px;outline:none;box-sizing:border-box;" onfocus="this.style.borderColor='#CDB4DB'" onblur="this.style.borderColor='rgba(205,180,219,0.3)'">
+                </div>
+                <div style="position:relative;">
+                    <label style="font-size:13px;font-weight:600;color:#374151;display:block;margin-bottom:6px;">Password</label>
+                    <input id="ov-pass" type="password" placeholder="••••••••" required style="width:100%;padding:12px 16px;border:2px solid rgba(205,180,219,0.3);border-radius:12px;font-size:14px;outline:none;box-sizing:border-box;" onfocus="this.style.borderColor='#CDB4DB'" onblur="this.style.borderColor='rgba(205,180,219,0.3)'">
+                    <button type="button" onclick="togglePassOv('ov-pass')" style="position:absolute;right:14px;bottom:13px;background:none;border:none;cursor:pointer;color:#9ca3af;"><i class="fas fa-eye" id="eye-ov-pass"></i></button>
+                </div>
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <label style="display:flex;align-items:center;gap:6px;font-size:13px;color:#6b7280;cursor:pointer;">
+                        <input type="checkbox" id="ov-ingat"> Ingat saya
+                    </label>
+                    <a href="#" style="font-size:13px;color:#a78bfa;font-weight:600;text-decoration:none;">Lupa password?</a>
+                </div>
+                <button type="submit" id="btn-login-ov" style="background:linear-gradient(135deg,#CDB4DB,#A2D2FF);color:white;border:none;padding:14px;border-radius:14px;font-size:16px;font-weight:700;cursor:pointer;box-shadow:0 8px 25px rgba(205,180,219,0.4);">
+                    <i class="fas fa-sign-in-alt mr-2"></i>Masuk
+                </button>
+                <p style="text-align:center;font-size:13px;color:#6b7280;">Belum punya akun? <a href="#" onclick="switchTab('daftar');return false;" style="color:#a78bfa;font-weight:700;text-decoration:none;">Daftar sekarang</a></p>
+            </form>
+
+            <!-- Form Daftar -->
+            <form id="form-daftar" onsubmit="doDaftar(event)" style="display:none;flex-direction:column;gap:16px;">
+                <div>
+                    <label style="font-size:13px;font-weight:600;color:#374151;display:block;margin-bottom:6px;">Nama Lengkap</label>
+                    <input id="ov-nama" type="text" placeholder="Nama Anda" required style="width:100%;padding:12px 16px;border:2px solid rgba(205,180,219,0.3);border-radius:12px;font-size:14px;outline:none;box-sizing:border-box;" onfocus="this.style.borderColor='#CDB4DB'" onblur="this.style.borderColor='rgba(205,180,219,0.3)'">
+                </div>
+                <div>
+                    <label style="font-size:13px;font-weight:600;color:#374151;display:block;margin-bottom:6px;">Email</label>
+                    <input id="ov-email-daftar" type="email" placeholder="nama@email.com" required style="width:100%;padding:12px 16px;border:2px solid rgba(205,180,219,0.3);border-radius:12px;font-size:14px;outline:none;box-sizing:border-box;" onfocus="this.style.borderColor='#CDB4DB'" onblur="this.style.borderColor='rgba(205,180,219,0.3)'">
+                </div>
+                <div style="position:relative;">
+                    <label style="font-size:13px;font-weight:600;color:#374151;display:block;margin-bottom:6px;">Password</label>
+                    <input id="ov-pass-daftar" type="password" placeholder="Min. 6 karakter" required style="width:100%;padding:12px 16px;border:2px solid rgba(205,180,219,0.3);border-radius:12px;font-size:14px;outline:none;box-sizing:border-box;" onfocus="this.style.borderColor='#CDB4DB'" onblur="this.style.borderColor='rgba(205,180,219,0.3)'">
+                    <button type="button" onclick="togglePassOv('ov-pass-daftar')" style="position:absolute;right:14px;bottom:13px;background:none;border:none;cursor:pointer;color:#9ca3af;"><i class="fas fa-eye" id="eye-ov-pass-daftar"></i></button>
+                </div>
+                <button type="submit" style="background:linear-gradient(135deg,#FFC8DD,#FFAFCC);color:white;border:none;padding:14px;border-radius:14px;font-size:16px;font-weight:700;cursor:pointer;box-shadow:0 8px 25px rgba(255,200,221,0.4);">
+                    <i class="fas fa-user-plus mr-2"></i>Daftar Sekarang
+                </button>
+                <p style="text-align:center;font-size:13px;color:#6b7280;">Sudah punya akun? <a href="#" onclick="switchTab('login');return false;" style="color:#a78bfa;font-weight:700;text-decoration:none;">Masuk di sini</a></p>
+            </form>
+
+            <!-- Sosial Login -->
+            <div style="display:flex;align-items:center;gap:12px;margin:20px 0 16px;">
+                <div style="flex:1;height:1px;background:#e5e7eb;"></div>
+                <span style="font-size:12px;color:#9ca3af;">atau lanjutkan dengan</span>
+                <div style="flex:1;height:1px;background:#e5e7eb;"></div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+                <button onclick="loginSosial('Google')" style="display:flex;align-items:center;justify-content:center;gap:8px;padding:11px;border:2px solid #e5e7eb;border-radius:12px;background:white;cursor:pointer;font-size:14px;font-weight:600;color:#374151;" onmouseover="this.style.borderColor='#CDB4DB'" onmouseout="this.style.borderColor='#e5e7eb'">
+                    <i class="fab fa-google" style="color:#ea4335;"></i> Google
+                </button>
+                <button onclick="loginSosial('Facebook')" style="display:flex;align-items:center;justify-content:center;gap:8px;padding:11px;border:2px solid #e5e7eb;border-radius:12px;background:white;cursor:pointer;font-size:14px;font-weight:600;color:#374151;" onmouseover="this.style.borderColor='#CDB4DB'" onmouseout="this.style.borderColor='#e5e7eb'">
+                    <i class="fab fa-facebook" style="color:#1877f2;"></i> Facebook
+                </button>
+            </div>
+            <div style="text-align:center;margin-top:18px;">
+                <button onclick="masukSebagaiTamu()" style="background:none;border:none;color:#9ca3af;font-size:13px;cursor:pointer;text-decoration:underline;">Lanjutkan sebagai tamu →</button>
+            </div>
+        </div>
+    </div>
+    <!-- ===== END LOGIN OVERLAY ===== -->
+
+    <!-- Navigation -->
+    <nav class="dreamy-nav sticky top-0 z-50 animate-slideDown">
+        <div class="nav-blur"></div>
+        <div class="nav-gradient"></div>
+        <div class="container mx-auto px-4 py-3">
+            <div class="flex justify-between items-center">
+                <!-- Logo -->
+                <div class="flex items-center space-x-3 logo-container">
+                    <div class="logo-icon">
+                        <i class="fas fa-shopping-basket text-3xl"></i>
+                        <div class="logo-glow"></div>
+                    </div>
+                    <div>
+                        <h1 class="text-2xl font-bold logo-text">PanganKu</h1>
+                        <p class="text-xs text-purple-300">Fresh & Healthy</p>
+                    </div>
+                </div>
+                
+                <!-- Main Navigation -->
+                <div class="hidden lg:flex items-center space-x-1">
+                    <a href="#home" class="nav-link-dreamy scroll-link">
+                        <i class="fas fa-home mr-2"></i>
+                        <span>Beranda</span>
+                        <div class="nav-link-glow"></div>
+                    </a>
+                    
+                    <div class="nav-dropdown">
+                        <a href="#products" class="nav-link-dreamy scroll-link">
+                            <i class="fas fa-shopping-bag mr-2"></i>
+                            <span>Produk</span>
+                            <i class="fas fa-chevron-down ml-2 text-xs"></i>
+                            <div class="nav-link-glow"></div>
+                        </a>
+                        <div class="dropdown-menu">
+                            <a href="#products" class="dropdown-item scroll-link">
+                                <i class="fas fa-star text-yellow-400"></i>
+                                <span>Produk Pilihan</span>
+                            </a>
+                            <a href="#promo" class="dropdown-item scroll-link">
+                                <i class="fas fa-fire text-red-400"></i>
+                                <span>Promo Spesial</span>
+                            </a>
+                            <a href="#" class="dropdown-item product-filter-link" data-filter="organik">
+                                <i class="fas fa-leaf text-green-400"></i>
+                                <span>Produk Organik</span>
+                            </a>
+                            <a href="#" class="dropdown-item product-filter-link" data-filter="terbaru">
+                                <i class="fas fa-clock text-blue-400"></i>
+                                <span>Produk Terbaru</span>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="nav-dropdown">
+                        <a href="#categories" class="nav-link-dreamy scroll-link">
+                            <i class="fas fa-th-large mr-2"></i>
+                            <span>Kategori</span>
+                            <i class="fas fa-chevron-down ml-2 text-xs"></i>
+                            <div class="nav-link-glow"></div>
+                        </a>
+                        <div class="dropdown-menu dropdown-menu-wide">
+                            <a href="#" class="dropdown-item category-nav-link" data-category="sayuran">
+                                <i class="fas fa-carrot text-purple-400"></i>
+                                <span>Sayuran Segar</span>
+                            </a>
+                            <a href="#" class="dropdown-item category-nav-link" data-category="buah">
+                                <i class="fas fa-apple-alt text-pink-400"></i>
+                                <span>Buah-buahan</span>
+                            </a>
+                            <a href="#" class="dropdown-item category-nav-link" data-category="protein">
+                                <i class="fas fa-fish text-blue-400"></i>
+                                <span>Daging & Ikan</span>
+                            </a>
+                            <a href="#" class="dropdown-item category-nav-link" data-category="roti">
+                                <i class="fas fa-bread-slice text-purple-400"></i>
+                                <span>Roti & Kue</span>
+                            </a>
+                            <a href="#" class="dropdown-item category-nav-link" data-category="dairy">
+                                <i class="fas fa-cheese text-yellow-400"></i>
+                                <span>Dairy & Susu</span>
+                            </a>
+                            <a href="#" class="dropdown-item category-nav-link" data-category="telur">
+                                <i class="fas fa-egg text-orange-400"></i>
+                                <span>Telur</span>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <a href="#delivery" class="nav-link-dreamy scroll-link">
+                        <i class="fas fa-truck mr-2"></i>
+                        <span>Pengiriman</span>
+                        <div class="nav-link-glow"></div>
+                    </a>
+                    
+                    <a href="#keunggulan" class="nav-link-dreamy scroll-link">
+                        <i class="fas fa-award mr-2"></i>
+                        <span>Keunggulan</span>
+                        <div class="nav-link-glow"></div>
+                    </a>
+                    
+                    <a href="#promo" class="nav-link-dreamy scroll-link">
+                        <i class="fas fa-gift mr-2"></i>
+                        <span>Promo</span>
+                        <div class="nav-link-glow"></div>
+                    </a>
+                    
+                    <a href="#bantuan" class="nav-link-dreamy scroll-link">
+                        <i class="fas fa-question-circle mr-2"></i>
+                        <span>Bantuan</span>
+                        <div class="nav-link-glow"></div>
+                    </a>
+                    
+                    <a href="#dellusep-ai" class="nav-link-dreamy scroll-link nav-link-special">
+                        <i class="fas fa-robot mr-2"></i>
+                        <span>Dellusep AI</span>
+                        <div class="nav-link-glow nav-glow-special"></div>
+                    </a>
+                    
+                    <a href="#contact" class="nav-link-dreamy scroll-link">
+                        <i class="fas fa-headset mr-2"></i>
+                        <span>Bantuan</span>
+                        <div class="nav-link-glow"></div>
+                    </a>
+                    
+                    <a href="#dellusep" class="nav-link-dreamy scroll-link">
+                        <i class="fas fa-robot mr-2"></i>
+                        <span>Dellusep AI</span>
+                        <div class="nav-link-glow"></div>
+                    </a>
+                </div>
+                
+                <!-- Right Side Actions -->
+                <div class="flex items-center space-x-3">
+                    <!-- Search -->
+                    <div class="search-container hidden md:block">
+                        <input type="text" placeholder="Cari produk segar..." class="search-input-dreamy">
+                        <button class="search-btn-dreamy">
+                            <i class="fas fa-search"></i>
+                        </button>
+                        <div class="search-glow"></div>
+                    </div>
+                    
+                    <!-- Wishlist -->
+                    <a href="#wishlist" class="icon-btn-dreamy relative scroll-link">
+                        <i class="fas fa-heart"></i>
+                        <span class="icon-badge">5</span>
+                        <div class="icon-glow"></div>
+                    </a>
+                    
+                    <!-- Cart -->
+                    <a href="#cart" class="icon-btn-dreamy relative scroll-link">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="icon-badge">3</span>
+                        <div class="icon-glow"></div>
+                    </a>
+                    
+                    <!-- Profile -->
+                    <a href="#login" class="icon-btn-dreamy scroll-link">
+                        <i class="fas fa-user"></i>
+                        <div class="icon-glow"></div>
+                    </a>
+                    
+                    <!-- Mobile Menu Toggle -->
+                    <button class="lg:hidden icon-btn-dreamy" id="mobile-menu-btn">
+                        <i class="fas fa-bars"></i>
+                        <div class="icon-glow"></div>
+                    </button>
+                </div>
+            </div> 
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div class="mobile-menu hidden" id="mobile-menu">
+            <div class="mobile-menu-content">
+                <a href="#home" class="mobile-menu-item scroll-link">
+                    <i class="fas fa-home"></i>
+                    <span>Beranda</span>
+                </a>
+                <a href="#products" class="mobile-menu-item scroll-link">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span>Produk</span>
+                </a>
+                <a href="#categories" class="mobile-menu-item scroll-link">
+                    <i class="fas fa-th-large"></i>
+                    <span>Kategori</span>
+                </a>
+                <a href="#delivery" class="mobile-menu-item scroll-link">
+                    <i class="fas fa-truck"></i>
+                    <span>Pengiriman</span>
+                </a>
+                <a href="#keunggulan" class="mobile-menu-item scroll-link">
+                    <i class="fas fa-award"></i>
+                    <span>Keunggulan</span>
+                </a>
+                <a href="#promo" class="mobile-menu-item scroll-link">
+                    <i class="fas fa-gift"></i>
+                    <span>Promo</span>
+                </a>
+                <a href="#bantuan" class="mobile-menu-item scroll-link">
+                    <i class="fas fa-question-circle"></i>
+                    <span>Bantuan</span>
+                </a>
+                <a href="#dellusep-ai" class="mobile-menu-item scroll-link mobile-menu-special">
+                    <i class="fas fa-robot"></i>
+                    <span>Dellusep AI</span>
+                </a>
+            </div>
+        </div>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Floating Action Buttons -->
+    <div class="floating-actions">
+        <button class="fab-btn" title="Chat WhatsApp" onclick="window.open('https://wa.me/6281234567890?text=Halo%20PanganKu!%20Saya%20ingin%20bertanya%20tentang%20produk.','_blank')">
+            <i class="fab fa-whatsapp"></i>
+            <div class="fab-glow"></div>
+        </button>
+        <button class="fab-btn" title="Scroll to Top" id="scroll-top-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+            <i class="fas fa-arrow-up"></i>
+            <div class="fab-glow"></div>
+        </button>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="container mx-auto px-4 py-16">
+        <div class="grid md:grid-cols-2 gap-8 items-center">
+            <div class="animate-fadeInLeft">
+                <h2 class="text-5xl font-bold mb-4 text-gray-800">Belanja Pangan Segar <span class="bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">Langsung ke Rumah</span></h2>
+                <p class="text-gray-600 mb-6 text-lg">Dapatkan bahan makanan segar berkualitas tinggi dengan harga terbaik. Pengiriman cepat dan aman!</p>
+                <div class="flex space-x-4">
+                    <a href="#products" class="btn-primary scroll-link">
+                        <i class="fas fa-shopping-bag mr-2"></i>Belanja Sekarang
+                    </a>
+                    <a href="#categories" class="btn-secondary scroll-link">
+                        <i class="fas fa-th-large mr-2"></i>Lihat Kategori
+                    </a>
+                </div>
+                <div class="flex space-x-8 mt-8">
+                    <div class="stat-card">
+                        <h3 class="text-3xl font-bold text-purple-400">500+</h3>
+                        <p class="text-gray-600">Produk</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 class="text-3xl font-bold text-pink-400">10K+</h3>
+                        <p class="text-gray-600">Pelanggan</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 class="text-3xl font-bold text-blue-400">4.9★</h3>
+                        <p class="text-gray-600">Rating</p>
+                    </div>
+                </div>
+            </div>
+            <div class="animate-fadeInRight">
+                <div class="hero-image-container">
+                    <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?w=600" alt="Fresh Groceries" class="rounded-3xl shadow-2xl">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories -->
+    <section id="categories" class="container mx-auto px-4 py-16">
+        <div class="text-center mb-12">
+            <h2 class="section-title">🎯 Kategori Populer</h2>
+            <p class="text-gray-600 mt-2">Jelajahi berbagai kategori produk segar pilihan kami</p>
+        </div>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+            <div class="category-card-enhanced category-clickable" data-category="sayuran">
+                <div class="category-glow category-glow-purple"></div>
+                <div class="category-icon-enhanced">
+                    <div class="category-icon-bg category-bg-purple">
+                        <i class="fas fa-carrot text-4xl"></i>
+                    </div>
+                    <div class="category-particles">
+                        <span class="particle"></span>
+                        <span class="particle"></span>
+                        <span class="particle"></span>
+                    </div>
+                </div>
+                <div class="category-content-enhanced">
+                    <h3 class="category-title-enhanced">Sayuran</h3>
+                    <p class="category-count">120+ produk segar</p>
+                    <div class="category-arrow">
+                        <i class="fas fa-arrow-right"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="category-card-enhanced category-clickable" data-category="buah">
+                <div class="category-glow category-glow-pink"></div>
+                <div class="category-icon-enhanced">
+                    <div class="category-icon-bg category-bg-pink">
+                        <i class="fas fa-apple-alt text-4xl"></i>
+                    </div>
+                    <div class="category-particles">
+                        <span class="particle"></span>
+                        <span class="particle"></span>
+                        <span class="particle"></span>
+                    </div>
+                </div>
+                <div class="category-content-enhanced">
+                    <h3 class="category-title-enhanced">Buah-buahan</h3>
+                    <p class="category-count">85+ produk manis</p>
+                    <div class="category-arrow">
+                        <i class="fas fa-arrow-right"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="category-card-enhanced category-clickable" data-category="protein">
+                <div class="category-glow category-glow-blue"></div>
+                <div class="category-icon-enhanced">
+                    <div class="category-icon-bg category-bg-blue">
+                        <i class="fas fa-fish text-4xl"></i>
+                    </div>
+                    <div class="category-particles">
+                        <span class="particle"></span>
+                        <span class="particle"></span>
+                        <span class="particle"></span>
+                    </div>
+                </div>
+                <div class="category-content-enhanced">
+                    <h3 class="category-title-enhanced">Protein</h3>
+                    <p class="category-count">95+ produk berkualitas</p>
+                    <div class="category-arrow">
+                        <i class="fas fa-arrow-right"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="category-card-enhanced category-clickable" data-category="roti">
+                <div class="category-glow category-glow-purple"></div>
+                <div class="category-icon-enhanced">
+                    <div class="category-icon-bg category-bg-purple">
+                        <i class="fas fa-bread-slice text-4xl"></i>
+                    </div>
+                    <div class="category-particles">
+                        <span class="particle"></span>
+                        <span class="particle"></span>
+                        <span class="particle"></span>
+                    </div>
+                </div>
+                <div class="category-content-enhanced">
+                    <h3 class="category-title-enhanced">Roti & Kue</h3>
+                    <p class="category-count">60+ produk lezat</p>
+                    <div class="category-arrow">
+                        <i class="fas fa-arrow-right"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Category Products Section -->
+    <section id="category-products" class="container mx-auto px-4 py-16 hidden">
+        <button onclick="resetCategoryView()" class="text-purple-400 hover:text-purple-600 mb-6 flex items-center font-semibold">
+            <i class="fas fa-arrow-left mr-2"></i>Kembali ke Kategori
+        </button>
+        <h2 class="section-title" id="category-title">Produk Sayuran</h2>
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6" id="category-products-grid">
+            <!-- Products will be loaded here dynamically -->
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section id="products" class="container mx-auto px-4 py-16">
+        <div class="text-center mb-12">
+            <h2 class="section-title">✨ Produk Pilihan Kami ✨</h2>
+            <p class="text-gray-600 mt-2">Produk terbaik dengan kualitas premium untuk keluarga Anda</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+            <a href="#" class="product-card-enhanced" data-product="sayuran"
+               data-product-name="Paket Sayuran Segar" data-product-price="45000"
+               data-product-image="https://images.unsplash.com/photo-1540420773420-3366772f4999?w=400"
+               data-product-description="Sayuran organik pilihan langsung dari petani lokal" data-product-rating="5">
+                <div class="product-image-wrapper">
+                    <div class="product-badge-enhanced fresh">
+                        <i class="fas fa-leaf mr-1"></i>FRESH
+                    </div>
+                    <img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?w=400" alt="Sayuran Segar" class="product-image-enhanced">
+                    <div class="product-overlay">
+                        <i class="fas fa-eye text-3xl"></i>
+                        <p class="mt-2">Lihat Detail</p>
+                    </div>
+                </div>
+                <div class="product-content-enhanced">
+                    <div class="product-category">🥬 Sayuran</div>
+                    <h3 class="product-title-enhanced">Paket Sayuran Segar</h3>
+                    <p class="product-desc">Sayuran organik pilihan langsung dari petani lokal</p>
+                    <div class="flex items-center mb-3">
+                        <div class="flex text-yellow-400 text-sm">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <span class="text-sm text-gray-500 ml-2">(128 ulasan)</span>
+                    </div>
+                    <div class="product-price-section">
+                        <div>
+                            <div class="product-price">Rp 45.000</div>
+                            <div class="product-price-old">Rp 60.000</div>
+                        </div>
+                        <div class="product-discount">-25%</div>
+                    </div>
+                    <button class="add-to-cart-btn-enhanced" onclick="event.preventDefault();event.stopPropagation();addToCart({name:'Paket Sayuran Segar',price:45000,image:'https://images.unsplash.com/photo-1540420773420-3366772f4999?w=400'});this.innerHTML='<i class=\'fas fa-check mr-2\'></i>Ditambahkan!';this.style.background='linear-gradient(to right,#10b981,#059669)';setTimeout(()=>{this.innerHTML='<i class=\'fas fa-cart-plus mr-2\'></i><span>Tambah ke Keranjang</span>';this.style.background=''},2000);">
+                        <i class="fas fa-cart-plus mr-2"></i>
+                        <span>Tambah ke Keranjang</span>
+                    </button>
+                </div>
+            </a>
+
+            <a href="#" class="product-card-enhanced" data-product="buah"
+               data-product-name="Buah Tropis Premium" data-product-price="75000"
+               data-product-image="https://images.unsplash.com/photo-1619566636858-adf3ef46400b?w=400"
+               data-product-description="Buah segar impor dan lokal dengan rasa manis alami" data-product-rating="5">
+                <div class="product-image-wrapper">
+                    <div class="product-badge-enhanced promo">
+                        <i class="fas fa-fire mr-1"></i>PROMO
+                    </div>
+                    <img src="https://images.unsplash.com/photo-1619566636858-adf3ef46400b?w=400" alt="Buah Segar" class="product-image-enhanced">
+                    <div class="product-overlay">
+                        <i class="fas fa-eye text-3xl"></i>
+                        <p class="mt-2">Lihat Detail</p>
+                    </div>
+                </div>
+                <div class="product-content-enhanced">
+                    <div class="product-category">🍎 Buah-buahan</div>
+                    <h3 class="product-title-enhanced">Buah Tropis Premium</h3>
+                    <p class="product-desc">Buah segar impor dan lokal dengan rasa manis alami</p>
+                    <div class="flex items-center mb-3">
+                        <div class="flex text-yellow-400 text-sm">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <span class="text-sm text-gray-500 ml-2">(95 ulasan)</span>
+                    </div>
+                    <div class="product-price-section">
+                        <div>
+                            <div class="product-price">Rp 75.000</div>
+                            <div class="product-price-old">Rp 95.000</div>
+                        </div>
+                        <div class="product-discount">-21%</div>
+                    </div>
+                    <button class="add-to-cart-btn-enhanced" onclick="event.preventDefault();event.stopPropagation();addToCart({name:'Buah Tropis Premium',price:75000,image:'https://images.unsplash.com/photo-1619566636858-adf3ef46400b?w=400'});this.innerHTML='<i class=\'fas fa-check mr-2\'></i>Ditambahkan!';this.style.background='linear-gradient(to right,#10b981,#059669)';setTimeout(()=>{this.innerHTML='<i class=\'fas fa-cart-plus mr-2\'></i><span>Tambah ke Keranjang</span>';this.style.background=''},2000);">
+                        <i class="fas fa-cart-plus mr-2"></i>
+                        <span>Tambah ke Keranjang</span>
+                    </button>
+                </div>
+            </a>
+
+            <a href="#" class="product-card-enhanced" data-product="protein"
+               data-product-name="Daging Sapi Premium" data-product-price="120000"
+               data-product-image="https://images.unsplash.com/photo-1498654896293-37aacf113fd9?w=400"
+               data-product-description="Daging sapi pilihan berkualitas tinggi untuk masakan spesial" data-product-rating="5">
+                <div class="product-image-wrapper">
+                    <div class="product-badge-enhanced best">
+                        <i class="fas fa-crown mr-1"></i>BEST
+                    </div>
+                    <img src="https://images.unsplash.com/photo-1498654896293-37aacf113fd9?w=400" alt="Daging Segar" class="product-image-enhanced">
+                    <div class="product-overlay">
+                        <i class="fas fa-eye text-3xl"></i>
+                        <p class="mt-2">Lihat Detail</p>
+                    </div>
+                </div>
+                <div class="product-content-enhanced">
+                    <div class="product-category">🥩 Protein</div>
+                    <h3 class="product-title-enhanced">Daging Sapi Premium</h3>
+                    <p class="product-desc">Daging sapi pilihan berkualitas tinggi untuk masakan spesial</p>
+                    <div class="flex items-center mb-3">
+                        <div class="flex text-yellow-400 text-sm">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <span class="text-sm text-gray-500 ml-2">(210 ulasan)</span>
+                    </div>
+                    <div class="product-price-section">
+                        <div>
+                            <div class="product-price">Rp 120.000</div>
+                        </div>
+                    </div>
+                    <button class="add-to-cart-btn-enhanced" onclick="event.preventDefault();event.stopPropagation();addToCart({name:'Daging Sapi Premium',price:120000,image:'https://images.unsplash.com/photo-1498654896293-37aacf113fd9?w=400'});this.innerHTML='<i class=\'fas fa-check mr-2\'></i>Ditambahkan!';this.style.background='linear-gradient(to right,#10b981,#059669)';setTimeout(()=>{this.innerHTML='<i class=\'fas fa-cart-plus mr-2\'></i><span>Tambah ke Keranjang</span>';this.style.background=''},2000);">
+                        <i class="fas fa-cart-plus mr-2"></i>
+                        <span>Tambah ke Keranjang</span>
+                    </button>
+                </div>
+            </a>
+
+            <a href="#" class="product-card-enhanced" data-product="roti"
+               data-product-name="Roti Gandum Organik" data-product-price="35000"
+               data-product-image="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=400"
+               data-product-description="Roti sehat dari gandum organik tanpa pengawet" data-product-rating="4">
+                <div class="product-image-wrapper">
+                    <div class="product-badge-enhanced new">
+                        <i class="fas fa-sparkles mr-1"></i>NEW
+                    </div>
+                    <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=400" alt="Roti" class="product-image-enhanced">
+                    <div class="product-overlay">
+                        <i class="fas fa-eye text-3xl"></i>
+                        <p class="mt-2">Lihat Detail</p>
+                    </div>
+                </div>
+                <div class="product-content-enhanced">
+                    <div class="product-category">🍞 Bakery</div>
+                    <h3 class="product-title-enhanced">Roti Gandum Organik</h3>
+                    <p class="product-desc">Roti sehat dari gandum organik tanpa pengawet</p>
+                    <div class="flex items-center mb-3">
+                        <div class="flex text-yellow-400 text-sm">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                        </div>
+                        <span class="text-sm text-gray-500 ml-2">(67 ulasan)</span>
+                    </div>
+                    <div class="product-price-section">
+                        <div>
+                            <div class="product-price">Rp 35.000</div>
+                        </div>
+                    </div>
+                    <button class="add-to-cart-btn-enhanced" onclick="event.preventDefault();event.stopPropagation();addToCart({name:'Roti Gandum Organik',price:35000,image:'https://images.unsplash.com/photo-1509440159596-0249088772ff?w=400'});this.innerHTML='<i class=\'fas fa-check mr-2\'></i>Ditambahkan!';this.style.background='linear-gradient(to right,#10b981,#059669)';setTimeout(()=>{this.innerHTML='<i class=\'fas fa-cart-plus mr-2\'></i><span>Tambah ke Keranjang</span>';this.style.background=''},2000);">
+                        <i class="fas fa-cart-plus mr-2"></i>
+                        <span>Tambah ke Keranjang</span>
+                    </button>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <!-- Delivery Section -->
+    <section id="delivery" class="container mx-auto px-4 py-16">
+        <h2 class="section-title">Layanan Pengiriman</h2>
+        
+        <!-- Tracking Section -->
+        <div class="mb-12">
+            <div class="tracking-card">
+                <h3 class="text-2xl font-bold mb-6 text-center">Lacak Pesanan Anda</h3>
+                <div class="max-w-2xl mx-auto">
+                    <div class="flex gap-4 mb-6">
+                        <input type="text" id="tracking-number" placeholder="Masukkan nomor resi (contoh: PKU123456789)" class="tracking-input">
+                        <button onclick="trackOrder()" class="tracking-btn">
+                            <i class="fas fa-search mr-2"></i>Lacak
+                        </button>
+                    </div>
+                    
+                    <div id="tracking-result" class="hidden">
+                        <div class="tracking-timeline">
+                            <div class="tracking-step completed">
+                                <div class="tracking-icon">
+                                    <i class="fas fa-check"></i>
+                                </div>
+                                <div class="tracking-content">
+                                    <h4 class="font-bold">Pesanan Dikonfirmasi</h4>
+                                    <p class="text-sm text-gray-600">09 Feb 2024, 10:30 WIB</p>
+                                    <p class="text-sm text-gray-500">Pesanan Anda telah dikonfirmasi dan sedang diproses</p>
+                                </div>
+                            </div>
+                            
+                            <div class="tracking-step completed">
+                                <div class="tracking-icon">
+                                    <i class="fas fa-check"></i>
+                                </div>
+                                <div class="tracking-content">
+                                    <h4 class="font-bold">Sedang Dikemas</h4>
+                                    <p class="text-sm text-gray-600">09 Feb 2024, 11:15 WIB</p>
+                                    <p class="text-sm text-gray-500">Produk sedang dikemas dengan hati-hati</p>
+                                </div>
+                            </div>
+                            
+                            <div class="tracking-step active">
+                                <div class="tracking-icon">
+                                    <i class="fas fa-truck"></i>
+                                </div>
+                                <div class="tracking-content">
+                                    <h4 class="font-bold">Dalam Pengiriman</h4>
+                                    <p class="text-sm text-gray-600">09 Feb 2024, 14:20 WIB</p>
+                                    <p class="text-sm text-gray-500">Kurir: Budi Santoso - 0812-3456-7890</p>
+                                    <p class="text-sm font-semibold text-purple-400 mt-2">Estimasi tiba: Hari ini, 16:00 WIB</p>
+                                </div>
+                            </div>
+                            
+                            <div class="tracking-step">
+                                <div class="tracking-icon">
+                                    <i class="fas fa-home"></i>
+                                </div>
+                                <div class="tracking-content">
+                                    <h4 class="font-bold">Pesanan Tiba</h4>
+                                    <p class="text-sm text-gray-600">Menunggu pengiriman</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-6 p-4 bg-gradient-to-r from-purple-50 to-blue-50 rounded-xl">
+                            <h4 class="font-bold mb-2">Informasi Pengiriman</h4>
+                            <div class="grid grid-cols-2 gap-4 text-sm">
+                                <div>
+                                    <p class="text-gray-600">Ekspedisi:</p>
+                                    <p class="font-semibold">JNE Regular</p>
+                                </div>
+                                <div>
+                                    <p class="text-gray-600">Alamat Tujuan:</p>
+                                    <p class="font-semibold">Jakarta Selatan</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Expedition Selection -->
+        <div class="mb-12">
+            <h3 class="text-2xl font-bold mb-6 text-center">Pilih Ekspedisi</h3>
+            <div class="grid md:grid-cols-4 gap-6">
+                <div class="expedition-card">
+                    <div class="expedition-logo" style="display:flex;align-items:center;justify-content:center;background:#fff3e0;border-radius:12px;padding:10px;">
+                        <span style="font-size:28px;font-weight:900;color:#e65100;letter-spacing:-1px;">JNE</span>
+                        <span style="font-size:11px;font-weight:700;color:#ff6f00;margin-left:3px;margin-top:8px;">EXPRESS</span>
+                    </div>
+                    <h4 class="font-bold mt-4">JNE Regular</h4>
+                    <p class="text-sm text-gray-600 mb-2">Estimasi: 1-2 hari</p>
+                    <p class="text-2xl font-bold text-purple-400">Rp 15.000</p>
+                    <button class="expedition-select-btn">Pilih</button>
+                </div>
+
+                <div class="expedition-card">
+                    <div class="expedition-logo" style="display:flex;align-items:center;justify-content:center;background:#fff8e1;border-radius:12px;padding:10px;">
+                        <span style="font-size:26px;font-weight:900;color:#d32f2f;letter-spacing:-1px;">J&T</span>
+                        <span style="font-size:11px;font-weight:700;color:#f57f17;margin-left:4px;margin-top:8px;">Express</span>
+                    </div>
+                    <h4 class="font-bold mt-4">J&T Express</h4>
+                    <p class="text-sm text-gray-600 mb-2">Estimasi: 1-2 hari</p>
+                    <p class="text-2xl font-bold text-pink-400">Rp 12.000</p>
+                    <button class="expedition-select-btn">Pilih</button>
+                </div>
+
+                <div class="expedition-card selected">
+                    <div class="expedition-badge">TERPILIH</div>
+                    <div class="expedition-logo" style="display:flex;align-items:center;justify-content:center;background:#fce4ec;border-radius:12px;padding:10px;">
+                        <span style="font-size:22px;font-weight:900;color:#c62828;letter-spacing:-1px;">SiCepat</span>
+                    </div>
+                    <h4 class="font-bold mt-4">SiCepat BEST</h4>
+                    <p class="text-sm text-gray-600 mb-2">Estimasi: Same Day</p>
+                    <p class="text-2xl font-bold text-blue-400">Rp 20.000</p>
+                    <button class="expedition-select-btn">Terpilih</button>
+                </div>
+
+                <div class="expedition-card">
+                    <div class="expedition-logo" style="display:flex;align-items:center;justify-content:center;background:#e8f5e9;border-radius:12px;padding:10px;">
+                        <span style="font-size:26px;font-weight:900;color:#1b5e20;letter-spacing:-1px;">Grab</span>
+                        <span style="font-size:11px;font-weight:700;color:#2e7d32;margin-left:3px;margin-top:8px;">Express</span>
+                    </div>
+                    <h4 class="font-bold mt-4">GrabExpress</h4>
+                    <p class="text-sm text-gray-600 mb-2">Estimasi: 2-4 jam</p>
+                    <p class="text-2xl font-bold text-green-400">Rp 25.000</p>
+                    <button class="expedition-select-btn">Pilih</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="grid md:grid-cols-2 gap-12 items-center">
+            <div class="animate-fadeInLeft">
+                <div class="delivery-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1566576721346-d4a3b4eaeb55?w=600" alt="Delivery Service" class="rounded-3xl shadow-2xl">
+                    <div class="delivery-badge">
+                        <i class="fas fa-shipping-fast text-3xl mb-2"></i>
+                        <p class="font-bold">Pengiriman Cepat</p>
+                    </div>
+                </div>
+            </div>
+            <div class="animate-fadeInRight">
+                <h3 class="text-3xl font-bold mb-6 text-gray-800">Pengiriman Aman & Terpercaya</h3>
+                <p class="text-gray-600 mb-6 text-lg">Kami memastikan produk segar Anda sampai dengan aman dan tepat waktu ke rumah Anda.</p>
+                
+                <div class="space-y-4">
+                    <div class="delivery-feature">
+                        <div class="delivery-icon bg-purple-100">
+                            <i class="fas fa-clock text-purple-400"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-lg">Pengiriman Same Day</h4>
+                            <p class="text-gray-600">Pesan sebelum jam 12 siang, terima di hari yang sama</p>
+                        </div>
+                    </div>
+                    
+                    <div class="delivery-feature">
+                        <div class="delivery-icon bg-pink-100">
+                            <i class="fas fa-box text-pink-400"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-lg">Kemasan Premium</h4>
+                            <p class="text-gray-600">Produk dikemas dengan insulasi khusus untuk menjaga kesegaran</p>
+                        </div>
+                    </div>
+                    
+                    <div class="delivery-feature">
+                        <div class="delivery-icon bg-blue-100">
+                            <i class="fas fa-map-marked-alt text-blue-400"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-lg">Tracking Real-time</h4>
+                            <p class="text-gray-600">Pantau posisi pesanan Anda secara langsung</p>
+                        </div>
+                    </div>
+                    
+                    <div class="delivery-feature">
+                        <div class="delivery-icon bg-purple-100">
+                            <i class="fas fa-gift text-purple-400"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-lg">Gratis Ongkir</h4>
+                            <p class="text-gray-600">Untuk pembelian minimal Rp 100.000</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-8 p-6 bg-gradient-to-r from-purple-50 to-blue-50 rounded-2xl">
+                    <h4 class="font-bold text-lg mb-3">Area Pengiriman</h4>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="flex items-center">
+                            <i class="fas fa-check-circle text-green-500 mr-2"></i>
+                            <span>Jakarta</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-check-circle text-green-500 mr-2"></i>
+                            <span>Bogor</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-check-circle text-green-500 mr-2"></i>
+                            <span>Depok</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-check-circle text-green-500 mr-2"></i>
+                            <span>Tangerang</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-check-circle text-green-500 mr-2"></i>
+                            <span>Bekasi</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-check-circle text-green-500 mr-2"></i>
+                            <span>Bandung</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Wishlist Section -->
+    <section id="wishlist" class="container mx-auto px-4 py-16 bg-gradient-to-br from-pink-50 to-purple-50">
+        <h2 class="section-title">Daftar Favorit Saya</h2>
+        <div class="max-w-6xl mx-auto">
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="wishlist-card">
+                    <button class="wishlist-remove-btn">
+                        <i class="fas fa-times"></i>
+                    </button>
+                    <img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?w=300" alt="Product" class="wishlist-image">
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg mb-2">Paket Sayuran Segar</h3>
+                        <div class="flex items-center mb-3">
+                            <span class="text-yellow-400">★★★★★</span>
+                            <span class="text-sm text-gray-500 ml-2">(128)</span>
+                        </div>
+                        <div class="flex justify-between items-center mb-3">
+                            <span class="text-2xl font-bold text-purple-400">Rp 45.000</span>
+                        </div>
+                        <button class="wishlist-add-cart-btn">
+                            <i class="fas fa-shopping-cart mr-2"></i>Tambah ke Keranjang
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="wishlist-card">
+                    <button class="wishlist-remove-btn">
+                        <i class="fas fa-times"></i>
+                    </button>
+                    <img src="https://images.unsplash.com/photo-1619566636858-adf3ef46400b?w=300" alt="Product" class="wishlist-image">
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg mb-2">Buah Tropis Premium</h3>
+                        <div class="flex items-center mb-3">
+                            <span class="text-yellow-400">★★★★★</span>
+                            <span class="text-sm text-gray-500 ml-2">(95)</span>
+                        </div>
+                        <div class="flex justify-between items-center mb-3">
+                            <span class="text-2xl font-bold text-pink-400">Rp 75.000</span>
+                        </div>
+                        <button class="wishlist-add-cart-btn">
+                            <i class="fas fa-shopping-cart mr-2"></i>Tambah ke Keranjang
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="wishlist-card">
+                    <button class="wishlist-remove-btn">
+                        <i class="fas fa-times"></i>
+                    </button>
+                    <img src="https://images.unsplash.com/photo-1498654896293-37aacf113fd9?w=300" alt="Product" class="wishlist-image">
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg mb-2">Daging Sapi Premium</h3>
+                        <div class="flex items-center mb-3">
+                            <span class="text-yellow-400">★★★★★</span>
+                            <span class="text-sm text-gray-500 ml-2">(210)</span>
+                        </div>
+                        <div class="flex justify-between items-center mb-3">
+                            <span class="text-2xl font-bold text-blue-400">Rp 120.000</span>
+                        </div>
+                        <button class="wishlist-add-cart-btn">
+                            <i class="fas fa-shopping-cart mr-2"></i>Tambah ke Keranjang
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Section -->
+    <section id="cart" class="container mx-auto px-4 py-16">
+        <h2 class="section-title">Keranjang Belanja</h2>
+        <div class="max-w-6xl mx-auto">
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="md:col-span-2">
+                    <div class="cart-items-container">
+                        <div class="cart-item">
+                            <img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?w=150" alt="Product" class="cart-item-image">
+                            <div class="cart-item-details">
+                                <h3 class="font-bold text-lg">Paket Sayuran Segar</h3>
+                                <p class="text-sm text-gray-600">Kategori: Sayuran</p>
+                                <p class="text-xl font-bold text-purple-400 mt-2">Rp 45.000</p>
+                            </div>
+                            <div class="cart-item-actions">
+                                <div class="quantity-control">
+                                    <button class="quantity-btn" onclick="updateQuantity(this, -1)">-</button>
+                                    <input type="number" value="2" class="quantity-input" readonly>
+                                    <button class="quantity-btn" onclick="updateQuantity(this, 1)">+</button>
+                                </div>
+                                <button class="cart-remove-btn">
+                                    <i class="fas fa-trash"></i> Hapus
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="cart-item">
+                            <img src="https://images.unsplash.com/photo-1619566636858-adf3ef46400b?w=150" alt="Product" class="cart-item-image">
+                            <div class="cart-item-details">
+                                <h3 class="font-bold text-lg">Buah Tropis Premium</h3>
+                                <p class="text-sm text-gray-600">Kategori: Buah-buahan</p>
+                                <p class="text-xl font-bold text-pink-400 mt-2">Rp 75.000</p>
+                            </div>
+                            <div class="cart-item-actions">
+                                <div class="quantity-control">
+                                    <button class="quantity-btn" onclick="updateQuantity(this, -1)">-</button>
+                                    <input type="number" value="1" class="quantity-input" readonly>
+                                    <button class="quantity-btn" onclick="updateQuantity(this, 1)">+</button>
+                                </div>
+                                <button class="cart-remove-btn">
+                                    <i class="fas fa-trash"></i> Hapus
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div>
+                    <div class="cart-summary">
+                        <h3 class="text-xl font-bold mb-4">Ringkasan Belanja</h3>
+                        <div class="space-y-3 mb-4">
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Subtotal (3 item)</span>
+                                <span class="font-semibold">Rp 165.000</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Ongkir</span>
+                                <span class="font-semibold">Rp 20.000</span>
+                            </div>
+                            <div class="flex justify-between text-green-600">
+                                <span>Diskon</span>
+                                <span class="font-semibold">- Rp 10.000</span>
+                            </div>
+                        </div>
+                        <div class="border-t pt-4 mb-6">
+                            <div class="flex justify-between text-lg">
+                                <span class="font-bold">Total</span>
+                                <span class="font-bold text-purple-400 text-2xl">Rp 175.000</span>
+                            </div>
+                        </div>
+                        <button class="checkout-btn">
+                            <i class="fas fa-lock mr-2"></i>Checkout Sekarang
+                        </button>
+                        <a href="#products" class="continue-shopping-btn scroll-link">
+                            <i class="fas fa-arrow-left mr-2"></i>Lanjut Belanja
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Detail Sections (Hidden by default, shown when product clicked) -->
+    <section id="product-detail-1" class="container mx-auto px-4 py-16 hidden">
+        <div class="max-w-4xl mx-auto bg-white rounded-3xl shadow-2xl p-8">
+            <button onclick="window.history.back()" class="text-purple-400 hover:text-purple-600 mb-6 flex items-center">
+                <i class="fas fa-arrow-left mr-2"></i>Kembali
+            </button>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div>
+                    <img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?w=600" alt="Sayuran Segar" class="rounded-2xl w-full">
+                </div>
+                <div>
+                    <div class="product-badge inline-block mb-4">FRESH</div>
+                    <h2 class="text-3xl font-bold mb-4">Paket Sayuran Segar</h2>
+                    <div class="flex items-center mb-4">
+                        <span class="text-yellow-400 text-xl">★★★★★</span>
+                        <span class="text-gray-500 ml-2">(128 ulasan)</span>
+                    </div>
+                    <div class="mb-6">
+                        <span class="text-4xl font-bold text-purple-400">Rp 45.000</span>
+                        <span class="text-xl text-gray-400 line-through ml-3">Rp 60.000</span>
+                    </div>
+                    <p class="text-gray-600 mb-6">Paket sayuran segar pilihan yang terdiri dari berbagai jenis sayuran organik berkualitas tinggi. Dipetik langsung dari kebun untuk menjamin kesegaran.</p>
+                    <div class="mb-6">
+                        <h4 class="font-semibold mb-2">Isi Paket:</h4>
+                        <ul class="list-disc list-inside text-gray-600 space-y-1">
+                            <li>Bayam 250g</li>
+                            <li>Kangkung 250g</li>
+                            <li>Wortel 300g</li>
+                            <li>Tomat 300g</li>
+                            <li>Brokoli 200g</li>
+                        </ul>
+                    </div>
+                    <button class="add-to-cart-btn text-lg py-4">
+                        <i class="fas fa-cart-plus mr-2"></i>Tambahkan ke Keranjang
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="product-detail-2" class="container mx-auto px-4 py-16 hidden">
+        <div class="max-w-4xl mx-auto bg-white rounded-3xl shadow-2xl p-8">
+            <button onclick="window.history.back()" class="text-purple-400 hover:text-purple-600 mb-6 flex items-center">
+                <i class="fas fa-arrow-left mr-2"></i>Kembali
+            </button>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div>
+                    <img src="https://images.unsplash.com/photo-1619566636858-adf3ef46400b?w=600" alt="Buah Segar" class="rounded-2xl w-full">
+                </div>
+                <div>
+                    <div class="product-badge bg-pink-400 inline-block mb-4">PROMO</div>
+                    <h2 class="text-3xl font-bold mb-4">Buah Tropis Premium</h2>
+                    <div class="flex items-center mb-4">
+                        <span class="text-yellow-400 text-xl">★★★★★</span>
+                        <span class="text-gray-500 ml-2">(95 ulasan)</span>
+                    </div>
+                    <div class="mb-6">
+                        <span class="text-4xl font-bold text-pink-400">Rp 75.000</span>
+                        <span class="text-xl text-gray-400 line-through ml-3">Rp 95.000</span>
+                    </div>
+                    <p class="text-gray-600 mb-6">Koleksi buah tropis premium pilihan dengan rasa manis dan segar. Kaya akan vitamin dan nutrisi untuk kesehatan keluarga.</p>
+                    <button class="add-to-cart-btn text-lg py-4">
+                        <i class="fas fa-cart-plus mr-2"></i>Tambahkan ke Keranjang
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="product-detail-3" class="container mx-auto px-4 py-16 hidden">
+        <div class="max-w-4xl mx-auto bg-white rounded-3xl shadow-2xl p-8">
+            <button onclick="window.history.back()" class="text-purple-400 hover:text-purple-600 mb-6 flex items-center">
+                <i class="fas fa-arrow-left mr-2"></i>Kembali
+            </button>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div>
+                    <img src="https://images.unsplash.com/photo-1498654896293-37aacf113fd9?w=600" alt="Daging Segar" class="rounded-2xl w-full">
+                </div>
+                <div>
+                    <div class="product-badge bg-blue-400 inline-block mb-4">BEST</div>
+                    <h2 class="text-3xl font-bold mb-4">Daging Sapi Premium</h2>
+                    <div class="flex items-center mb-4">
+                        <span class="text-yellow-400 text-xl">★★★★★</span>
+                        <span class="text-gray-500 ml-2">(210 ulasan)</span>
+                    </div>
+                    <div class="mb-6">
+                        <span class="text-4xl font-bold text-blue-400">Rp 120.000</span>
+                    </div>
+                    <p class="text-gray-600 mb-6">Daging sapi premium berkualitas tinggi dengan tekstur lembut dan rasa yang lezat. Cocok untuk berbagai masakan favorit keluarga.</p>
+                    <button class="add-to-cart-btn text-lg py-4">
+                        <i class="fas fa-cart-plus mr-2"></i>Tambahkan ke Keranjang
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="product-detail-4" class="container mx-auto px-4 py-16 hidden">
+        <div class="max-w-4xl mx-auto bg-white rounded-3xl shadow-2xl p-8">
+            <button onclick="window.history.back()" class="text-purple-400 hover:text-purple-600 mb-6 flex items-center">
+                <i class="fas fa-arrow-left mr-2"></i>Kembali
+            </button>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div>
+                    <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=600" alt="Roti" class="rounded-2xl w-full">
+                </div>
+                <div>
+                    <div class="product-badge inline-block mb-4">NEW</div>
+                    <h2 class="text-3xl font-bold mb-4">Roti Gandum Organik</h2>
+                    <div class="flex items-center mb-4">
+                        <span class="text-yellow-400 text-xl">★★★★☆</span>
+                        <span class="text-gray-500 ml-2">(67 ulasan)</span>
+                    </div>
+                    <div class="mb-6">
+                        <span class="text-4xl font-bold text-purple-400">Rp 35.000</span>
+                    </div>
+                    <p class="text-gray-600 mb-6">Roti gandum organik yang dibuat dari bahan-bahan alami tanpa pengawet. Sempurna untuk sarapan sehat keluarga.</p>
+                    <button class="add-to-cart-btn text-lg py-4">
+                        <i class="fas fa-cart-plus mr-2"></i>Tambahkan ke Keranjang
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section id="keunggulan" class="bg-white py-16">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div class="feature-card">
+                    <i class="fas fa-truck text-4xl text-purple-400 mb-4"></i>
+                    <h3 class="font-semibold text-lg mb-2">Pengiriman Cepat</h3>
+                    <p class="text-gray-600 text-sm">Gratis ongkir untuk pembelian di atas Rp 100.000</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-shield-alt text-4xl text-pink-400 mb-4"></i>
+                    <h3 class="font-semibold text-lg mb-2">Pembayaran Aman</h3>
+                    <p class="text-gray-600 text-sm">Transaksi dijamin aman dengan enkripsi SSL</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-leaf text-4xl text-blue-400 mb-4"></i>
+                    <h3 class="font-semibold text-lg mb-2">100% Segar</h3>
+                    <p class="text-gray-600 text-sm">Produk segar langsung dari petani lokal</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-headset text-4xl text-purple-400 mb-4"></i>
+                    <h3 class="font-semibold text-lg mb-2">Support 24/7</h3>
+                    <p class="text-gray-600 text-sm">Tim kami siap membantu kapan saja</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section id="promo" class="container mx-auto px-4 py-16">
+        <h2 class="section-title mb-12">Promo Spesial Hari Ini</h2>
+        <div class="grid md:grid-cols-3 gap-6 mb-12">
+            <div class="promo-card">
+                <div class="promo-badge">HEMAT 40%</div>
+                <img src="https://images.unsplash.com/photo-1610832958506-aa56368176cf?w=400" alt="Promo 1" class="promo-image">
+                <div class="p-6">
+                    <h3 class="text-xl font-bold mb-2">Flash Sale Sayuran</h3>
+                    <p class="text-gray-600 mb-4">Diskon hingga 40% untuk semua sayuran organik</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm text-gray-500">Berakhir dalam: <span class="font-bold text-red-500">2:45:30</span></span>
+                        <a href="#products" class="promo-btn scroll-link">Belanja →</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="promo-card">
+                <div class="promo-badge bg-pink-400">BELI 2 GRATIS 1</div>
+                <img src="https://images.unsplash.com/photo-1464454709131-ffd692591ee5?w=400" alt="Promo 2" class="promo-image">
+                <div class="p-6">
+                    <h3 class="text-xl font-bold mb-2">Promo Buah Segar</h3>
+                    <p class="text-gray-600 mb-4">Beli 2 paket buah, gratis 1 paket buah pilihan</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm text-gray-500">Stok terbatas!</span>
+                        <a href="#products" class="promo-btn scroll-link">Belanja →</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="promo-card">
+                <div class="promo-badge bg-blue-400">GRATIS ONGKIR</div>
+                <img src="https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?w=400" alt="Promo 3" class="promo-image">
+                <div class="p-6">
+                    <h3 class="text-xl font-bold mb-2">Gratis Pengiriman</h3>
+                    <p class="text-gray-600 mb-4">Belanja min. Rp 75.000 gratis ongkir ke seluruh Jabodetabek</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm text-gray-500">Hari ini saja!</span>
+                        <a href="#products" class="promo-btn scroll-link">Belanja →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="newsletter-card">
+            <div class="text-center max-w-2xl mx-auto">
+                <i class="fas fa-envelope text-5xl mb-4" style="color:#7c3aed;"></i>
+                <h2 class="text-3xl font-bold mb-4" style="color:#4a1d96;">Dapatkan Penawaran Spesial!</h2>
+                <p class="mb-6" style="color:#5b21b6;">Berlangganan newsletter kami dan dapatkan diskon 20% untuk pembelian pertama</p>
+                <div class="flex max-w-md mx-auto">
+                    <input type="email" placeholder="Masukkan email Anda" class="newsletter-input">
+                    <button class="newsletter-btn">Berlangganan</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="bg-white py-16">
+        <div class="container mx-auto px-4">
+            <h2 class="section-title mb-12">Hubungi Kami</h2>
+            <div class="grid md:grid-cols-2 gap-12">
+                <div>
+                    <h3 class="text-2xl font-bold mb-6 text-gray-800">Ada Pertanyaan?</h3>
+                    <p class="text-gray-600 mb-8">Tim customer service kami siap membantu Anda 24/7. Jangan ragu untuk menghubungi kami!</p>
+                    
+                    <div class="space-y-6">
+                        <div class="contact-info-card">
+                            <div class="contact-icon bg-purple-100">
+                                <i class="fas fa-phone text-purple-400"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold mb-1">Telepon</h4>
+                                <p class="text-gray-600">+62 812-3456-7890</p>
+                                <p class="text-sm text-gray-500">Senin - Minggu, 24 Jam</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-info-card">
+                            <div class="contact-icon bg-pink-100">
+                                <i class="fas fa-envelope text-pink-400"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold mb-1">Email</h4>
+                                <p class="text-gray-600">support@panganku.com</p>
+                                <p class="text-sm text-gray-500">Respon dalam 1 jam</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-info-card">
+                            <div class="contact-icon bg-blue-100">
+                                <i class="fas fa-map-marker-alt text-blue-400"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold mb-1">Alamat</h4>
+                                <p class="text-gray-600">Jl. Sudirman No. 123, Jakarta Pusat</p>
+                                <p class="text-sm text-gray-500">Buka: 08:00 - 20:00 WIB</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-info-card">
+                            <div class="contact-icon bg-green-100">
+                                <i class="fab fa-whatsapp text-green-400"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold mb-1">WhatsApp</h4>
+                                <p class="text-gray-600">+62 812-3456-7890</p>
+                                <p class="text-sm text-gray-500">Chat langsung dengan CS</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div>
+                    <div class="contact-form-card">
+                        <h3 class="text-2xl font-bold mb-6 text-gray-800">Kirim Pesan</h3>
+                        <form class="space-y-4" id="contact-form">
+                            <div>
+                                <label class="block text-sm font-semibold mb-2 text-gray-700">Nama Lengkap</label>
+                                <input type="text" name="name" placeholder="Masukkan nama Anda" class="contact-input" required>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold mb-2 text-gray-700">Email</label>
+                                <input type="email" name="email" placeholder="nama@email.com" class="contact-input" required>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold mb-2 text-gray-700">Subjek</label>
+                                <input type="text" name="subject" placeholder="Topik pesan Anda" class="contact-input" required>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold mb-2 text-gray-700">Pesan</label>
+                                <textarea rows="4" name="message" placeholder="Tulis pesan Anda di sini..." class="contact-input" required></textarea>
+                            </div>
+                            <button type="submit" class="contact-submit-btn">
+                                <i class="fas fa-paper-plane mr-2"></i>Kirim Pesan
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dellusep AI - Recipe Assistant -->
+    <section id="dellusep-ai" class="py-16 bg-gradient-to-br from-purple-900 via-pink-800 to-blue-900 relative overflow-hidden">
+        <div class="ai-particles"></div>
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="text-center mb-12">
+                <div class="ai-logo-container">
+                    <div class="ai-logo">
+                        <i class="fas fa-robot"></i>
+                        <div class="ai-logo-glow"></div>
+                    </div>
+                </div>
+                <h2 class="text-5xl font-bold text-white mb-4">Dellusep AI</h2>
+                <p class="text-xl text-purple-200">Asisten Resep Pintar Anda - Powered by AI</p>
+            </div>
+            
+            <div class="max-w-4xl mx-auto">
+                <div class="ai-chat-container">
+                    <div class="ai-chat-header">
+                        <div class="flex items-center gap-3">
+                            <div class="ai-status-indicator"></div>
+                            <div>
+                                <h3 class="font-bold text-white">Dellusep AI</h3>
+                                <p class="text-xs text-purple-200">Online - Siap Membantu</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-2">
+                            <button class="ai-clear-btn" id="ai-clear-button" title="Clear Chat">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                            <button class="ai-clear-btn" id="ai-test-button" title="Test Recipe">
+                                <i class="fas fa-flask"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="ai-chat-messages" id="ai-chat-messages">
+                        <div class="ai-message">
+                            <div class="ai-avatar">
+                                <i class="fas fa-robot"></i>
+                            </div>
+                            <div class="ai-message-content">
+                                <p class="font-semibold text-purple-400 mb-1">Dellusep AI</p>
+                                <p>Halo! 👋 Saya Dellusep, asisten masak virtual Anda! Senang bisa kenalan sama Anda hari ini! 😊
+
+Saya di sini untuk bantu Anda menemukan resep yang pas, kasih tips masak, atau bahkan ngobrol soal makanan favorit! Gak perlu formal, santai aja ya!
+
+Mau masak apa hari ini? Atau lagi bingung mau masak apa? Cerita aja, saya dengerin! 🍳</p>
+                                <div class="ai-suggestions">
+                                    <button class="ai-suggestion-btn" data-suggestion="Aku punya ayam, mau masak apa ya?">
+                                        🍗 Punya ayam nih
+                                    </button>
+                                    <button class="ai-suggestion-btn" data-suggestion="Mau masak yang sehat tapi enak">
+                                        🥗 Menu sehat
+                                    </button>
+                                    <button class="ai-suggestion-btn" data-suggestion="Butuh resep cepat, lagi buru-buru">
+                                        ⏱️ Resep kilat
+                                    </button>
+                                    <button class="ai-suggestion-btn" data-suggestion="Aku pemula, kasih yang gampang dong">
+                                        🌟 Resep pemula
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="ai-chat-input-container">
+                        <input 
+                            type="text" 
+                            id="ai-chat-input" 
+                            class="ai-chat-input" 
+                            placeholder="Tanya resep atau bahan makanan..."
+                        >
+                        <button class="ai-send-btn" id="ai-send-button">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="ai-features-grid">
+                    <div class="ai-feature-card">
+                        <i class="fas fa-search text-3xl text-purple-400 mb-3"></i>
+                        <h4 class="font-bold mb-2">Cari Resep</h4>
+                        <p class="text-sm text-gray-600">Temukan resep berdasarkan bahan yang Anda punya</p>
+                    </div>
+                    <div class="ai-feature-card">
+                        <i class="fas fa-lightbulb text-3xl text-pink-400 mb-3"></i>
+                        <h4 class="font-bold mb-2">Saran Masakan</h4>
+                        <p class="text-sm text-gray-600">Dapatkan ide masakan untuk berbagai acara</p>
+                    </div>
+                    <div class="ai-feature-card">
+                        <i class="fas fa-book text-3xl text-blue-400 mb-3"></i>
+                        <h4 class="font-bold mb-2">Tips Memasak</h4>
+                        <p class="text-sm text-gray-600">Pelajari teknik dan tips memasak profesional</p>
+                    </div>
+                    <div class="ai-feature-card">
+                        <i class="fas fa-heart text-3xl text-red-400 mb-3"></i>
+                        <h4 class="font-bold mb-2">Nutrisi Sehat</h4>
+                        <p class="text-sm text-gray-600">Informasi nutrisi dan resep makanan sehat</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bantuan Section -->
+    <section id="bantuan" class="bg-gradient-to-br from-purple-50 to-blue-50 py-16">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="section-title">🤝 Bantuan & Dukungan</h2>
+                <p class="text-gray-600 mt-2">Kami siap membantu Anda 24/7</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="help-card">
+                    <div class="help-icon">
+                        <i class="fas fa-headset text-4xl text-purple-400"></i>
+                    </div>
+                    <h3 class="font-bold text-xl mb-3">Customer Service</h3>
+                    <p class="text-gray-600 mb-4">Tim customer service kami siap membantu Anda</p>
+                    <div class="help-contact">
+                        <p><i class="fas fa-phone mr-2 text-purple-400"></i>+62 812-3456-7890</p>
+                        <p><i class="fas fa-envelope mr-2 text-purple-400"></i>help@panganku.com</p>
+                    </div>
+                </div>
+                <div class="help-card">
+                    <div class="help-icon">
+                        <i class="fas fa-question-circle text-4xl text-pink-400"></i>
+                    </div>
+                    <h3 class="font-bold text-xl mb-3">FAQ</h3>
+                    <p class="text-gray-600 mb-4">Temukan jawaban untuk pertanyaan umum</p>
+                    <button class="help-btn">
+                        <i class="fas fa-arrow-right mr-2"></i>Lihat FAQ
+                    </button>
+                </div>
+                <div class="help-card">
+                    <div class="help-icon">
+                        <i class="fas fa-comments text-4xl text-blue-400"></i>
+                    </div>
+                    <h3 class="font-bold text-xl mb-3">Live Chat</h3>
+                    <p class="text-gray-600 mb-4">Chat langsung dengan tim support kami</p>
+                    <button class="help-btn">
+                        <i class="fas fa-comment-dots mr-2"></i>Mulai Chat
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ulasan Pelanggan Section -->
+    <section id="ulasan" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="section-title">⭐ Ulasan Pelanggan</h2>
+                <p class="text-gray-600 mt-2">Apa kata mereka tentang PanganKu</p>
+            </div>
+
+            <!-- Stats Row -->
+            <div class="ulasan-stats">
+                <div class="ulasan-stat-item">
+                    <div class="ulasan-stat-number">4.9</div>
+                    <div class="flex justify-center text-yellow-400 text-xl my-2">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-gray-500 text-sm">Rating Keseluruhan</p>
+                </div>
+                <div class="ulasan-stat-item">
+                    <div class="ulasan-stat-number">12.4K+</div>
+                    <p class="text-gray-500 text-sm mt-2">Total Ulasan</p>
+                </div>
+                <div class="ulasan-stat-item">
+                    <div class="ulasan-stat-number">98%</div>
+                    <p class="text-gray-500 text-sm mt-2">Pelanggan Puas</p>
+                </div>
+            </div>
+
+            <!-- Review Cards -->
+            <div class="ulasan-grid" id="ulasan-grid">
+                <!-- Diisi oleh JS -->
+            </div>
+
+            <!-- Tombol Tulis Ulasan -->
+            <div class="text-center mt-10">
+                <button onclick="openTulisUlasan()" class="tulis-ulasan-btn">
+                    <i class="fas fa-pen mr-2"></i>Tulis Ulasan Anda
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <i class="fas fa-shopping-basket text-2xl text-purple-400"></i>
+                        <h3 class="text-xl font-bold">PanganKu</h3>
+                    </div>
+                    <p class="text-gray-400 mb-4">Pasar sumber pangan online terpercaya dengan produk segar berkualitas tinggi.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="social-icon"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Perusahaan</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-purple-400">Tentang Kami</a></li>
+                        <li><a href="#" class="hover:text-purple-400">Karir</a></li>
+                        <li><a href="#" class="hover:text-purple-400">Blog</a></li>
+                        <li><a href="#" class="hover:text-purple-400">Press</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Bantuan</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-purple-400">FAQ</a></li>
+                        <li><a href="#" class="hover:text-purple-400">Pengiriman</a></li>
+                        <li><a href="#" class="hover:text-purple-400">Pengembalian</a></li>
+                        <li><a href="#" class="hover:text-purple-400">Kontak</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Kontak</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><i class="fas fa-map-marker-alt mr-2"></i>Jakarta, Indonesia</li>
+                        <li><i class="fas fa-phone mr-2"></i>+62 812-3456-7890</li>
+                        <li><i class="fas fa-envelope mr-2"></i>info@panganku.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 PanganKu. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="products-data.js"></script>
+    <script src="script.js"></script>
+    
+    <!-- Initialize AI Chat -->
+    <script>
+        console.log('=== Setting up AI Chat ===');
+        
+        function setupAIChat() {
+            console.log('=== SETUP AI CHAT FUNCTION CALLED ===');
+            console.log('Document ready state:', document.readyState);
+            console.log('Current time:', new Date().toLocaleTimeString());
+            
+            const input = document.getElementById('ai-chat-input');
+            const sendBtn = document.getElementById('ai-send-button');
+            const clearBtn = document.getElementById('ai-clear-button');
+            const testBtn = document.getElementById('ai-test-button');
+            const suggestionBtns = document.querySelectorAll('.ai-suggestion-btn');
+            
+            console.log('Elements found:', {
+                input: !!input, 
+                sendBtn: !!sendBtn, 
+                clearBtn: !!clearBtn,
+                testBtn: !!testBtn,
+                suggestions: suggestionBtns.length
+            });
+            
+            console.log('Window functions available:', {
+                sendMessage: typeof window.sendMessage,
+                clearChat: typeof window.clearChat,
+                testRecipe: typeof window.testRecipe
+            });
+            
+            function handleSend() {
+                console.log('=== HANDLE SEND CALLED ===');
+                console.log('Input element:', input);
+                
+                if (!input) {
+                    console.error('Input is null!');
+                    return;
+                }
+                
+                const msg = input.value.trim();
+                console.log('Message value:', msg);
+                
+                if (msg === '') {
+                    console.log('Message is empty, returning');
+                    return;
+                }
+                
+                console.log('Checking window.sendMessage...');
+                console.log('typeof window.sendMessage:', typeof window.sendMessage);
+                
+                if (typeof window.sendMessage === 'function') {
+                    console.log('Calling window.sendMessage()...');
+                    try {
+                        window.sendMessage();
+                        console.log('window.sendMessage() called successfully');
+                    } catch (error) {
+                        console.error('Error calling window.sendMessage:', error);
+                        alert('Error: ' + error.message);
+                    }
+                } else {
+                    console.error('window.sendMessage is not a function!');
+                    console.log('Available window functions:', Object.keys(window).filter(key => typeof window[key] === 'function' && key.includes('send')));
+                    alert('AI belum siap. Refresh halaman (F5).');
+                }
+            }
+            
+            if (sendBtn) {
+                sendBtn.addEventListener('click', handleSend);
+            }
+            
+            if (input) {
+                input.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter') {
+                        e.preventDefault();
+                        handleSend();
+                    }
+                });
+            }
+            
+            if (clearBtn) {
+                clearBtn.addEventListener('click', function() {
+                    if (typeof window.clearChat === 'function') window.clearChat();
+                });
+            }
+            
+            if (testBtn) {
+                testBtn.addEventListener('click', function() {
+                    if (input) {
+                        input.value = 'resep ayam goreng';
+                        setTimeout(handleSend, 100);
+                    }
+                });
+            }
+            
+            suggestionBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const text = this.getAttribute('data-suggestion');
+                    if (input && text) {
+                        input.value = text;
+                        setTimeout(handleSend, 100);
+                    }
+                });
+            });
+            
+            console.log('✅ AI Chat Setup Complete!');
+        }
+        
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', setupAIChat);
+        } else {
+            setupAIChat();
+        }
+        
+        setTimeout(setupAIChat, 1500);
+    </script>
+</body>
+</html>
